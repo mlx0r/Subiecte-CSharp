@@ -116,14 +116,27 @@ public partial class FormOptiuni : Form
         {
             afiseazaMeniuri();
         }
+        if (tabControlOptiuni.SelectedTab == tabPageGenMeniu)
+        {
+            textBoxNecesarZilnicKcal.Text = UserLogged.Current.Kcal.ToString();
+        }
+        if(tabControlOptiuni.SelectedTab == tabPageGraficKcal)
+        {
+            afisareGraficKcal();
+        }
+    }
+
+    private void afisareGraficKcal()
+    {
+        
     }
 
     private void afiseazaMeniuri()
     {
         List<Produs> listaProduse = extrageProduseDinFisier();
         insereazaProduseInDB(listaProduse);
-        dgvMeniuri.DataSource = listaProduse;
-        dgvMeniuri.ReadOnly = false;
+        dgvComanda.DataSource = listaProduse;
+        dgvComanda.ReadOnly = false;
 
         DataGridViewTextBoxColumn colCantitate = new()
         {
@@ -141,7 +154,7 @@ public partial class FormOptiuni : Form
             //    NullValue = "0"
             //}
         };
-        dgvMeniuri.Columns.Add(colCantitate);
+        dgvComanda.Columns.Add(colCantitate);
         DataGridViewButtonColumn colBtnAdauga = new()
         {
             Name = headerAdauga,
@@ -149,8 +162,8 @@ public partial class FormOptiuni : Form
             Text = headerAdauga,
             HeaderText = headerAdauga
         };
-        dgvMeniuri.Columns.Add(colBtnAdauga);
-        foreach (DataGridViewColumn col in dgvMeniuri.Columns)
+        dgvComanda.Columns.Add(colBtnAdauga);
+        foreach (DataGridViewColumn col in dgvComanda.Columns)
         {
             if (col.HeaderText == headerCantitate)
             {
@@ -158,7 +171,7 @@ public partial class FormOptiuni : Form
             }
             col.ReadOnly = true;
         }
-        foreach (DataGridViewRow row in dgvMeniuri.Rows)
+        foreach (DataGridViewRow row in dgvComanda.Rows)
         {
             row.Cells[headerCantitate].Value = 0;
         }
@@ -166,10 +179,10 @@ public partial class FormOptiuni : Form
     }
 
 
-    private void dgvMeniuri_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    private void dgvComanda_CellContentClick(object sender, DataGridViewCellEventArgs e)
     {
         DataGridViewColumn? currColumn = null;
-        foreach (DataGridViewColumn col in dgvMeniuri.Columns)
+        foreach (DataGridViewColumn col in dgvComanda.Columns)
         {
             if (col.Index == e.ColumnIndex)
             {
@@ -181,25 +194,25 @@ public partial class FormOptiuni : Form
             return;
         }
 
-        dgvMeniuri_CellAdaugaClick(e);
+        dgvComanda_CellAdaugaClick(e);
     }
 
-    private void dgvMeniuri_CellAdaugaClick(DataGridViewCellEventArgs e)
+    private void dgvComanda_CellAdaugaClick(DataGridViewCellEventArgs e)
     {
-        var colCantitate = getColumnByText(dgvMeniuri, headerCantitate);
+        var colCantitate = getColumnByText(dgvComanda, headerCantitate);
         if (colCantitate == null)
         {
             return;
         }
 
-        var cantitateRaw = dgvMeniuri.Rows[e.RowIndex].Cells[colCantitate.Index].Value;
+        var cantitateRaw = dgvComanda.Rows[e.RowIndex].Cells[colCantitate.Index].Value;
         if (!int.TryParse(cantitateRaw?.ToString(), out var cantitate))
         {
             cantitate = 0;
         }
         cantitate++;
 
-        dgvMeniuri.Rows[e.RowIndex].Cells[colCantitate.Index].Value = cantitate;
+        dgvComanda.Rows[e.RowIndex].Cells[colCantitate.Index].Value = cantitate;
         refreshTotaluri();
     }
 
@@ -218,7 +231,7 @@ public partial class FormOptiuni : Form
 
     private void dgvMeniuri_CellValueChanged(object sender, DataGridViewCellEventArgs e)
     {
-        if (e.ColumnIndex != getColumnByText(dgvMeniuri, headerCantitate)?.Index)
+        if (e.ColumnIndex != getColumnByText(dgvComanda, headerCantitate)?.Index)
         {
             return;
         }
@@ -228,12 +241,12 @@ public partial class FormOptiuni : Form
 
     private void refreshTotaluri()
     {
-        var colPret = getColumnByText(dgvMeniuri, "pret")!;
-        var colKcal = getColumnByText(dgvMeniuri, "kcal")!;
+        var colPret = getColumnByText(dgvComanda, "pret")!;
+        var colKcal = getColumnByText(dgvComanda, "kcal")!;
 
         int sumKcal = 0;
         int sumPret = 0;
-        foreach (DataGridViewRow row in dgvMeniuri.Rows)
+        foreach (DataGridViewRow row in dgvComanda.Rows)
         {
             int.TryParse(row.Cells[headerCantitate].Value?.ToString(), out var cantitate);
             int kcal = (int)row.Cells[colKcal.Index].Value!;
@@ -248,7 +261,7 @@ public partial class FormOptiuni : Form
 
     private void dgvMeniuri_DataError(object sender, DataGridViewDataErrorEventArgs e)
     {
-        if (e.ColumnIndex == getColumnByText(dgvMeniuri, headerCantitate)!.Index)
+        if (e.ColumnIndex == getColumnByText(dgvComanda, headerCantitate)!.Index)
         {
             MessageBox.Show("Cantitate invalida", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
@@ -259,9 +272,9 @@ public partial class FormOptiuni : Form
         var articole = new List<ArticolComanda>();
         var idToCantitate = new Dictionary<int, int>();
 
-        var colId = getColumnByText(dgvMeniuri, "Id")!;
-        var colCantitate = getColumnByText(dgvMeniuri, headerCantitate)!;
-        foreach (DataGridViewRow row in dgvMeniuri.Rows)
+        var colId = getColumnByText(dgvComanda, "Id")!;
+        var colCantitate = getColumnByText(dgvComanda, headerCantitate)!;
+        foreach (DataGridViewRow row in dgvComanda.Rows)
         {
             int id = (int)row.Cells[colId.Index].Value!;
             int cantitate = (int)row.Cells[colCantitate.Index].Value!;
@@ -269,7 +282,7 @@ public partial class FormOptiuni : Form
             idToCantitate[id] = cantitate;
         }
 
-        var meniuri = (List<Produs>)dgvMeniuri.DataSource!;
+        var meniuri = (List<Produs>)dgvComanda.DataSource!;
         foreach (var meniu in meniuri)
         {
             if (idToCantitate[meniu.Id] == 0)
@@ -293,21 +306,38 @@ public partial class FormOptiuni : Form
     private void buttonGenreazaMeniuri_Click(object sender, EventArgs e)
     {
         bool esteBugetValid = int.TryParse(textBoxBuget.Text.ToString(), out var buget);
-        if(!esteBugetValid)
+        if (!esteBugetValid)
         {
             MessageBox.Show("Buget invalid", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
         }
+        var meniuri = GenereazaMeniuri(buget);
+
+        var meniuViews = meniuri.Select(x => new MeniuView(x)).ToList();
+        dgvMeniuri.DataSource = meniuViews;
+
+        DataGridViewButtonColumn colAlege = new()
+        {
+            HeaderText = "Alege",
+            Text = "Alege",
+            UseColumnTextForButtonValue = true
+        };
+        dgvMeniuri.Columns.Add(colAlege);
+    }
+
+    private List<Meniu> GenereazaMeniuri(int buget)
+    {
         var produse = citesteProduseDinDB();
+        var listaMeniuri = new List<Meniu>();
         var produseFelul1 = produse.Where(x => x.Felul == 1).ToList();
         var produseFelul2 = produse.Where(x => x.Felul == 2).ToList();
         var produseFelul3 = produse.Where(x => x.Felul == 3).ToList();
 
-        foreach(var produsFel1 in produseFelul1)
+        foreach (var produsFel1 in produseFelul1)
         {
-            foreach(var produsFel2 in produseFelul2)
+            foreach (var produsFel2 in produseFelul2)
             {
-                foreach(var produsFel3 in produseFelul3)
+                foreach (var produsFel3 in produseFelul3)
                 {
                     var meniu = new Meniu
                     {
@@ -315,7 +345,7 @@ public partial class FormOptiuni : Form
                         Felul2 = produsFel2,
                         Felul3 = produsFel3
                     };
-                    if(meniu.KcalTotal > UserLogged.Current.Kcal)
+                    if (meniu.KcalTotal > UserLogged.Current.Kcal)
                     {
                         continue;
                     }
@@ -323,9 +353,11 @@ public partial class FormOptiuni : Form
                     {
                         continue;
                     }
+                    listaMeniuri.Add(meniu);
                 }
             }
         }
+        return listaMeniuri;
     }
 
     private List<Produs> citesteProduseDinDB()
@@ -349,7 +381,7 @@ public partial class FormOptiuni : Form
         };
         var dt = new DataTable();
         adapter.Fill(dt);
-        foreach(DataRow rand in dt.Rows)
+        foreach (DataRow rand in dt.Rows)
         {
             var produs = new Produs
             {
@@ -363,5 +395,31 @@ public partial class FormOptiuni : Form
             listaProduse.Add(produs);
         }
         return listaProduse;
+    }
+
+    private void dgvMeniuri_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    {
+        DataGridViewColumn? currColumn = null;
+        foreach (DataGridViewColumn col in dgvMeniuri.Columns)
+        {
+            if (col.Index == e.ColumnIndex)
+            {
+                currColumn = col;
+            }
+        }
+        if (currColumn?.HeaderText != "Alege")
+        {
+            return;
+        }
+
+        dgvMeniuri_CellAlegeClick(e);
+    }
+
+    private void dgvMeniuri_CellAlegeClick(DataGridViewCellEventArgs e)
+    {
+        MessageBox.Show("Comanda trimisa!", "Informatie", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        FormStart form = new();
+        this.Close();
+        form.Show();
     }
 }

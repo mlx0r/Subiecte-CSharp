@@ -47,22 +47,22 @@ partial class FormOptiuni
         textBoxTotalKcal = new TextBox();
         textBoxPretTotal = new TextBox();
         labelPretTotal = new Label();
-        dgvMeniuri = new DataGridView();
+        dgvComanda = new DataGridView();
         tabPageGenMeniu = new TabPage();
-        dataGridView1 = new DataGridView();
-        tabPageGraficKcal = new TabPage();
-        labelMeniuri = new Label();
-        labelNecesarZilnicKcal = new Label();
-        labelBuget = new Label();
-        textBoxNecesarZilnicKcal = new TextBox();
-        textBoxBuget = new TextBox();
         buttonGenreazaMeniuri = new Button();
+        textBoxBuget = new TextBox();
+        textBoxNecesarZilnicKcal = new TextBox();
+        labelBuget = new Label();
+        labelNecesarZilnicKcal = new Label();
+        labelMeniuri = new Label();
+        dgvMeniuri = new DataGridView();
+        tabPageGraficKcal = new TabPage();
         tabControlOptiuni.SuspendLayout();
         tabPageCalcKcal.SuspendLayout();
         tabPageComanda.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)dgvMeniuri).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dgvComanda).BeginInit();
         tabPageGenMeniu.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)dgvMeniuri).BeginInit();
         SuspendLayout();
         // 
         // tabControlOptiuni
@@ -191,7 +191,7 @@ partial class FormOptiuni
         tabPageComanda.Controls.Add(textBoxTotalKcal);
         tabPageComanda.Controls.Add(textBoxPretTotal);
         tabPageComanda.Controls.Add(labelPretTotal);
-        tabPageComanda.Controls.Add(dgvMeniuri);
+        tabPageComanda.Controls.Add(dgvComanda);
         tabPageComanda.Location = new Point(4, 24);
         tabPageComanda.Margin = new Padding(2);
         tabPageComanda.Name = "tabPageComanda";
@@ -260,19 +260,19 @@ partial class FormOptiuni
         labelPretTotal.TabIndex = 3;
         labelPretTotal.Text = "Pret total";
         // 
-        // dgvMeniuri
+        // dgvComanda
         // 
-        dgvMeniuri.AllowUserToAddRows = false;
-        dgvMeniuri.AllowUserToDeleteRows = false;
-        dgvMeniuri.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dgvMeniuri.Location = new Point(5, 3);
-        dgvMeniuri.Name = "dgvMeniuri";
-        dgvMeniuri.ReadOnly = true;
-        dgvMeniuri.Size = new Size(849, 458);
-        dgvMeniuri.TabIndex = 0;
-        dgvMeniuri.CellContentClick += dgvMeniuri_CellContentClick;
-        dgvMeniuri.CellValueChanged += dgvMeniuri_CellValueChanged;
-        dgvMeniuri.DataError += dgvMeniuri_DataError;
+        dgvComanda.AllowUserToAddRows = false;
+        dgvComanda.AllowUserToDeleteRows = false;
+        dgvComanda.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgvComanda.Location = new Point(5, 3);
+        dgvComanda.Name = "dgvComanda";
+        dgvComanda.ReadOnly = true;
+        dgvComanda.Size = new Size(849, 458);
+        dgvComanda.TabIndex = 0;
+        dgvComanda.CellContentClick += dgvComanda_CellContentClick;
+        dgvComanda.CellValueChanged += dgvMeniuri_CellValueChanged;
+        dgvComanda.DataError += dgvMeniuri_DataError;
         // 
         // tabPageGenMeniu
         // 
@@ -282,7 +282,7 @@ partial class FormOptiuni
         tabPageGenMeniu.Controls.Add(labelBuget);
         tabPageGenMeniu.Controls.Add(labelNecesarZilnicKcal);
         tabPageGenMeniu.Controls.Add(labelMeniuri);
-        tabPageGenMeniu.Controls.Add(dataGridView1);
+        tabPageGenMeniu.Controls.Add(dgvMeniuri);
         tabPageGenMeniu.Location = new Point(4, 24);
         tabPageGenMeniu.Margin = new Padding(2);
         tabPageGenMeniu.Name = "tabPageGenMeniu";
@@ -291,23 +291,48 @@ partial class FormOptiuni
         tabPageGenMeniu.Text = "Generare Meniu";
         tabPageGenMeniu.UseVisualStyleBackColor = true;
         // 
-        // dataGridView1
+        // buttonGenreazaMeniuri
         // 
-        dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-        dataGridView1.Location = new Point(3, 202);
-        dataGridView1.Name = "dataGridView1";
-        dataGridView1.Size = new Size(855, 406);
-        dataGridView1.TabIndex = 0;
+        buttonGenreazaMeniuri.Location = new Point(244, 120);
+        buttonGenreazaMeniuri.Name = "buttonGenreazaMeniuri";
+        buttonGenreazaMeniuri.Size = new Size(75, 23);
+        buttonGenreazaMeniuri.TabIndex = 6;
+        buttonGenreazaMeniuri.Text = "Genereaza";
+        buttonGenreazaMeniuri.UseVisualStyleBackColor = true;
+        buttonGenreazaMeniuri.Click += buttonGenreazaMeniuri_Click;
         // 
-        // tabPageGraficKcal
+        // textBoxBuget
         // 
-        tabPageGraficKcal.Location = new Point(4, 24);
-        tabPageGraficKcal.Margin = new Padding(2);
-        tabPageGraficKcal.Name = "tabPageGraficKcal";
-        tabPageGraficKcal.Size = new Size(861, 611);
-        tabPageGraficKcal.TabIndex = 3;
-        tabPageGraficKcal.Text = "Grafic Kcal";
-        tabPageGraficKcal.UseVisualStyleBackColor = true;
+        textBoxBuget.Location = new Point(142, 75);
+        textBoxBuget.Name = "textBoxBuget";
+        textBoxBuget.Size = new Size(100, 23);
+        textBoxBuget.TabIndex = 5;
+        // 
+        // textBoxNecesarZilnicKcal
+        // 
+        textBoxNecesarZilnicKcal.Location = new Point(142, 22);
+        textBoxNecesarZilnicKcal.Name = "textBoxNecesarZilnicKcal";
+        textBoxNecesarZilnicKcal.ReadOnly = true;
+        textBoxNecesarZilnicKcal.Size = new Size(100, 23);
+        textBoxNecesarZilnicKcal.TabIndex = 4;
+        // 
+        // labelBuget
+        // 
+        labelBuget.AutoSize = true;
+        labelBuget.Location = new Point(20, 78);
+        labelBuget.Name = "labelBuget";
+        labelBuget.Size = new Size(41, 15);
+        labelBuget.TabIndex = 3;
+        labelBuget.Text = "Buget:";
+        // 
+        // labelNecesarZilnicKcal
+        // 
+        labelNecesarZilnicKcal.AutoSize = true;
+        labelNecesarZilnicKcal.Location = new Point(20, 30);
+        labelNecesarZilnicKcal.Name = "labelNecesarZilnicKcal";
+        labelNecesarZilnicKcal.Size = new Size(106, 15);
+        labelNecesarZilnicKcal.TabIndex = 2;
+        labelNecesarZilnicKcal.Text = "Necesar zilnic kcal:";
         // 
         // labelMeniuri
         // 
@@ -319,47 +344,25 @@ partial class FormOptiuni
         labelMeniuri.TabIndex = 1;
         labelMeniuri.Text = "Meniurile optime pentru dvs:";
         // 
-        // labelNecesarZilnicKcal
+        // dgvMeniuri
         // 
-        labelNecesarZilnicKcal.AutoSize = true;
-        labelNecesarZilnicKcal.Location = new Point(20, 30);
-        labelNecesarZilnicKcal.Name = "labelNecesarZilnicKcal";
-        labelNecesarZilnicKcal.Size = new Size(106, 15);
-        labelNecesarZilnicKcal.TabIndex = 2;
-        labelNecesarZilnicKcal.Text = "Necesar zilnic kcal:";
+        dgvMeniuri.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        dgvMeniuri.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dgvMeniuri.Location = new Point(3, 202);
+        dgvMeniuri.Name = "dgvMeniuri";
+        dgvMeniuri.Size = new Size(855, 406);
+        dgvMeniuri.TabIndex = 0;
+        dgvMeniuri.CellContentClick += dgvMeniuri_CellContentClick;
         // 
-        // labelBuget
+        // tabPageGraficKcal
         // 
-        labelBuget.AutoSize = true;
-        labelBuget.Location = new Point(20, 78);
-        labelBuget.Name = "labelBuget";
-        labelBuget.Size = new Size(41, 15);
-        labelBuget.TabIndex = 3;
-        labelBuget.Text = "Buget:";
-        // 
-        // textBoxNecesarZilnicKcal
-        // 
-        textBoxNecesarZilnicKcal.Location = new Point(142, 22);
-        textBoxNecesarZilnicKcal.Name = "textBoxNecesarZilnicKcal";
-        textBoxNecesarZilnicKcal.Size = new Size(100, 23);
-        textBoxNecesarZilnicKcal.TabIndex = 4;
-        // 
-        // textBoxBuget
-        // 
-        textBoxBuget.Location = new Point(142, 75);
-        textBoxBuget.Name = "textBoxBuget";
-        textBoxBuget.Size = new Size(100, 23);
-        textBoxBuget.TabIndex = 5;
-        // 
-        // buttonGenreazaMeniuri
-        // 
-        buttonGenreazaMeniuri.Location = new Point(244, 120);
-        buttonGenreazaMeniuri.Name = "buttonGenreazaMeniuri";
-        buttonGenreazaMeniuri.Size = new Size(75, 23);
-        buttonGenreazaMeniuri.TabIndex = 6;
-        buttonGenreazaMeniuri.Text = "Genereaza";
-        buttonGenreazaMeniuri.UseVisualStyleBackColor = true;
-        buttonGenreazaMeniuri.Click += buttonGenreazaMeniuri_Click;
+        tabPageGraficKcal.Location = new Point(4, 24);
+        tabPageGraficKcal.Margin = new Padding(2);
+        tabPageGraficKcal.Name = "tabPageGraficKcal";
+        tabPageGraficKcal.Size = new Size(861, 611);
+        tabPageGraficKcal.TabIndex = 3;
+        tabPageGraficKcal.Text = "Grafic Kcal";
+        tabPageGraficKcal.UseVisualStyleBackColor = true;
         // 
         // FormOptiuni
         // 
@@ -375,10 +378,10 @@ partial class FormOptiuni
         tabPageCalcKcal.PerformLayout();
         tabPageComanda.ResumeLayout(false);
         tabPageComanda.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)dgvMeniuri).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dgvComanda).EndInit();
         tabPageGenMeniu.ResumeLayout(false);
         tabPageGenMeniu.PerformLayout();
-        ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
+        ((System.ComponentModel.ISupportInitialize)dgvMeniuri).EndInit();
         ResumeLayout(false);
     }
 
@@ -398,7 +401,7 @@ partial class FormOptiuni
     private Label labelGreutate;
     private Label labelInaltime;
     private Label labelVarsta;
-    private DataGridView dgvMeniuri;
+    private DataGridView dgvComanda;
     private Label labelTotalKcal;
     private Label labelPretTotal;
     private TextBox textBoxKcal;
@@ -406,7 +409,7 @@ partial class FormOptiuni
     private TextBox textBoxPretTotal;
     private Button buttonComanda;
     private Label labelNecesarKcal;
-    private DataGridView dataGridView1;
+    private DataGridView dgvMeniuri;
     private Button buttonGenreazaMeniuri;
     private TextBox textBoxBuget;
     private TextBox textBoxNecesarZilnicKcal;
