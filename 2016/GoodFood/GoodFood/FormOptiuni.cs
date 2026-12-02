@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using System.Data;
 using System.Runtime.CompilerServices;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
@@ -291,7 +292,7 @@ public partial class FormOptiuni : Form
 
     private void buttonGenreazaMeniuri_Click(object sender, EventArgs e)
     {
-        bool esteBugetValid = int.TryParse(textBoxBuget.ToString(), out var buget);
+        bool esteBugetValid = int.TryParse(textBoxBuget.Text.ToString(), out var buget);
         if(!esteBugetValid)
         {
             MessageBox.Show("Buget invalid", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -329,6 +330,38 @@ public partial class FormOptiuni : Form
 
     private List<Produs> citesteProduseDinDB()
     {
-        throw new NotImplementedException();
+        var listaProduse = new List<Produs>();
+
+        var connStr = Utils.ConnStr;
+        var conn = new SqlConnection()
+        {
+            ConnectionString = connStr
+        };
+        conn.Open();
+        var cmd = new SqlCommand
+        {
+            CommandText = "SELECT * From Meniu",
+            Connection = conn
+        };
+        var adapter = new SqlDataAdapter
+        {
+            SelectCommand = cmd
+        };
+        var dt = new DataTable();
+        adapter.Fill(dt);
+        foreach(DataRow rand in dt.Rows)
+        {
+            var produs = new Produs
+            {
+                Id = int.Parse(rand["id_produs"].ToString()!),
+                Descriere = rand["descriere"].ToString()!,
+                Denumire = rand["denumire_produs"].ToString()!,
+                Kcal = int.Parse(rand["kcal"].ToString()!),
+                Pret = int.Parse(rand["pret"].ToString()!),
+                Felul = int.Parse(rand["felul"].ToString()!)
+            };
+            listaProduse.Add(produs);
+        }
+        return listaProduse;
     }
 }
