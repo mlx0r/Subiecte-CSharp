@@ -1,4 +1,5 @@
-﻿using System.Runtime.CompilerServices;
+﻿using Microsoft.Data.SqlClient;
+using System.Runtime.CompilerServices;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace GoodFood;
@@ -36,11 +37,11 @@ public partial class FormOptiuni : Form
         }
     }
 
-    private List<Meniu> extrageMeniuriDinFisier()
+    private List<Produs> extrageProduseDinFisier()
     {
 
         var lines = File.ReadAllLines("meniu.txt");
-        var meniuri = new List<Meniu>();
+        var produse = new List<Produs>();
         for (int i = 1; i < lines.Length; i++)
         {
             var line = lines[i];
@@ -49,7 +50,7 @@ public partial class FormOptiuni : Form
                 continue;
             }
             var tokens = line.Split(';');
-            var meniu = new Meniu()
+            var produs = new Produs()
             {
                 Id = int.Parse(tokens[0]),
                 Denumire = tokens[1],
@@ -58,9 +59,49 @@ public partial class FormOptiuni : Form
                 Kcal = int.Parse(tokens[4]),
                 Felul = int.Parse(tokens[5])
             };
-            meniuri.Add(meniu);
+            produse.Add(produs);
         }
-        return meniuri;
+        return produse;
+    }
+
+    private void insereazaProduseInDB(List<Produs> listProduse)
+    {
+        var connStr = Utils.ConnStr;
+        var conn = new SqlConnection()
+        {
+            ConnectionString = connStr
+        };
+        conn.Open();
+        const string sql = "SELECT COUNT(*) FROM Meniu";
+
+        var cmd = new SqlCommand()
+        {
+            CommandText = sql,
+            Connection = conn
+        };
+        int nrProduse = (int)cmd.ExecuteScalar();
+        if (nrProduse > 0)
+        {
+            return;
+        }
+
+        foreach (var produs in listProduse)
+        {
+            cmd.CommandText =
+                """
+                INSERT INTO Meniu 
+                (denumire_produs, descriere, pret, kcal, felul) 
+                VALUES 
+                (@Denumire, @Descriere, @Pret, @Kcal, @Felul)
+                """;
+            cmd.Parameters.Clear();
+            cmd.Parameters.AddWithValue("@Denumire", produs.Denumire);
+            cmd.Parameters.AddWithValue("@Descriere", produs.Descriere);
+            cmd.Parameters.AddWithValue("@Pret", produs.Pret);
+            cmd.Parameters.AddWithValue("@Kcal", produs.Kcal);
+            cmd.Parameters.AddWithValue("@Felul", produs.Felul);
+            cmd.ExecuteNonQuery();
+        }
     }
 
     private void tabPageComanda_Click(object sender, EventArgs e)
@@ -78,8 +119,9 @@ public partial class FormOptiuni : Form
 
     private void afiseazaMeniuri()
     {
-        List<Meniu> listaMeniuri = extrageMeniuriDinFisier();
-        dgvMeniuri.DataSource = listaMeniuri;
+        List<Produs> listaProduse = extrageProduseDinFisier();
+        insereazaProduseInDB(listaProduse);
+        dgvMeniuri.DataSource = listaProduse;
         dgvMeniuri.ReadOnly = false;
 
         DataGridViewTextBoxColumn colCantitate = new()
@@ -226,7 +268,7 @@ public partial class FormOptiuni : Form
             idToCantitate[id] = cantitate;
         }
 
-        var meniuri = (List<Meniu>) dgvMeniuri.DataSource!;
+        var meniuri = (List<Produs>)dgvMeniuri.DataSource!;
         foreach (var meniu in meniuri)
         {
             if (idToCantitate[meniu.Id] == 0)
@@ -244,6 +286,49 @@ public partial class FormOptiuni : Form
         var formVizualizare = new VizualizareComanda();
         this.Hide();
         formVizualizare.Show();
-        
+
+    }
+
+    private void buttonGenreazaMeniuri_Click(object sender, EventArgs e)
+    {
+        bool esteBugetValid = int.TryParse(textBoxBuget.ToString(), out var buget);
+        if(!esteBugetValid)
+        {
+            MessageBox.Show("Buget invalid", "Eroare", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return;
+        }
+        var produse = citesteProduseDinDB();
+        var produseFelul1 = produse.Where(x => x.Felul == 1).ToList();
+        var produseFelul2 = produse.Where(x => x.Felul == 2).ToList();
+        var produseFelul3 = produse.Where(x => x.Felul == 3).ToList();
+
+        foreach(var produsFel1 in produseFelul1)
+        {
+            foreach(var produsFel2 in produseFelul2)
+            {
+                foreach(var produsFel3 in produseFelul3)
+                {
+                    var meniu = new Meniu
+                    {
+                        Felul1 = produsFel1,
+                        Felul2 = produsFel2,
+                        Felul3 = produsFel3
+                    };
+                    if(meniu.KcalTotal > UserLogged.Current.Kcal)
+                    {
+                        continue;
+                    }
+                    if (meniu.PretTotal > buget)
+                    {
+                        continue;
+                    }
+                }
+            }
+        }
+    }
+
+    private List<Produs> citesteProduseDinDB()
+    {
+        throw new NotImplementedException();
     }
 }
