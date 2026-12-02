@@ -1,11 +1,15 @@
-﻿namespace GoodFood;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
-public class Meniu
+namespace GoodFood;
+
+internal class Meniu
 {
-    public int Id { get; set; }
-    public string Denumire { get; set; }
-    public string Descriere { get; set; }
-    public int Pret { get; set; }
-    public int Kcal { get; set; }
-    public int Felul { get; set; }
+    public Produs Felul1 { get; set; }
+    public Produs Felul2 { get; set; }
+    public Produs Felul3 { get; set; }
+
+    public int KcalTotal => Felul1.Kcal + Felul2.Kcal + Felul3.Kcal;
+    public int PretTotal => Felul1.Pret + Felul2.Pret + Felul3.Pret;
 }
