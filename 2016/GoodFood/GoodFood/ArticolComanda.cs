@@ -2,6 +2,6 @@
 
 internal class ArticolComanda
 {
-    public Meniu MeniuArticol { get; set; }
+    public Produs MeniuArticol { get; set; }
     public int Cantitate { get; set; }
 }
