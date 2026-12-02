@@ -35,6 +35,7 @@
             textBoxTotalKcalViz = new TextBox();
             textBoxKcalViz = new TextBox();
             textBoxTotalPretViz = new TextBox();
+            buttonFinalizare = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvVizComanda).BeginInit();
             SuspendLayout();
             // 
@@ -99,11 +100,22 @@
             textBoxTotalPretViz.Size = new Size(100, 23);
             textBoxTotalPretViz.TabIndex = 6;
             // 
+            // buttonFinalizare
+            // 
+            buttonFinalizare.Location = new Point(269, 374);
+            buttonFinalizare.Name = "buttonFinalizare";
+            buttonFinalizare.Size = new Size(108, 32);
+            buttonFinalizare.TabIndex = 7;
+            buttonFinalizare.Text = "Finalizare";
+            buttonFinalizare.UseVisualStyleBackColor = true;
+            buttonFinalizare.Click += buttonFinalizare_Click;
+            // 
             // VizualizareComanda
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(671, 477);
+            Controls.Add(buttonFinalizare);
             Controls.Add(textBoxTotalPretViz);
             Controls.Add(textBoxKcalViz);
             Controls.Add(textBoxTotalKcalViz);
@@ -127,5 +139,6 @@
         private TextBox textBoxTotalKcalViz;
         private TextBox textBoxKcalViz;
         private TextBox textBoxTotalPretViz;
+        private Button buttonFinalizare;
     }
 }

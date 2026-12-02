@@ -41,19 +41,28 @@ partial class FormOptiuni
         labelVarsta = new Label();
         tabPageComanda = new TabPage();
         labelNecesarKcal = new Label();
-        dgvMeniuri = new DataGridView();
-        tabPageGenMeniu = new TabPage();
-        tabPageGraficKcal = new TabPage();
         labelTotalKcal = new Label();
-        labelPretTotal = new Label();
+        buttonComanda = new Button();
         textBoxKcal = new TextBox();
         textBoxTotalKcal = new TextBox();
         textBoxPretTotal = new TextBox();
-        buttonComanda = new Button();
+        labelPretTotal = new Label();
+        dgvMeniuri = new DataGridView();
+        tabPageGenMeniu = new TabPage();
+        dataGridView1 = new DataGridView();
+        tabPageGraficKcal = new TabPage();
+        labelMeniuri = new Label();
+        labelNecesarZilnicKcal = new Label();
+        labelBuget = new Label();
+        textBoxNecesarZilnicKcal = new TextBox();
+        textBoxBuget = new TextBox();
+        buttonGenreazaMeniuri = new Button();
         tabControlOptiuni.SuspendLayout();
         tabPageCalcKcal.SuspendLayout();
         tabPageComanda.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)dgvMeniuri).BeginInit();
+        tabPageGenMeniu.SuspendLayout();
+        ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
         SuspendLayout();
         // 
         // tabControlOptiuni
@@ -176,6 +185,12 @@ partial class FormOptiuni
         // tabPageComanda
         // 
         tabPageComanda.Controls.Add(labelNecesarKcal);
+        tabPageComanda.Controls.Add(labelTotalKcal);
+        tabPageComanda.Controls.Add(buttonComanda);
+        tabPageComanda.Controls.Add(textBoxKcal);
+        tabPageComanda.Controls.Add(textBoxTotalKcal);
+        tabPageComanda.Controls.Add(textBoxPretTotal);
+        tabPageComanda.Controls.Add(labelPretTotal);
         tabPageComanda.Controls.Add(dgvMeniuri);
         tabPageComanda.Location = new Point(4, 24);
         tabPageComanda.Margin = new Padding(2);
@@ -190,11 +205,60 @@ partial class FormOptiuni
         // labelNecesarKcal
         // 
         labelNecesarKcal.AutoSize = true;
-        labelNecesarKcal.Location = new Point(19, 493);
+        labelNecesarKcal.Location = new Point(8, 504);
         labelNecesarKcal.Name = "labelNecesarKcal";
         labelNecesarKcal.Size = new Size(74, 15);
         labelNecesarKcal.TabIndex = 8;
         labelNecesarKcal.Text = "Necesar Kcal";
+        // 
+        // labelTotalKcal
+        // 
+        labelTotalKcal.AutoSize = true;
+        labelTotalKcal.Location = new Point(5, 549);
+        labelTotalKcal.Name = "labelTotalKcal";
+        labelTotalKcal.Size = new Size(58, 15);
+        labelTotalKcal.TabIndex = 2;
+        labelTotalKcal.Text = "Total Kcal";
+        // 
+        // buttonComanda
+        // 
+        buttonComanda.Location = new Point(246, 542);
+        buttonComanda.Name = "buttonComanda";
+        buttonComanda.Size = new Size(102, 29);
+        buttonComanda.TabIndex = 7;
+        buttonComanda.Text = "Comanda";
+        buttonComanda.UseVisualStyleBackColor = true;
+        buttonComanda.Click += buttonComanda_Click;
+        // 
+        // textBoxKcal
+        // 
+        textBoxKcal.Location = new Point(99, 496);
+        textBoxKcal.Name = "textBoxKcal";
+        textBoxKcal.Size = new Size(100, 23);
+        textBoxKcal.TabIndex = 4;
+        // 
+        // textBoxTotalKcal
+        // 
+        textBoxTotalKcal.Location = new Point(99, 541);
+        textBoxTotalKcal.Name = "textBoxTotalKcal";
+        textBoxTotalKcal.Size = new Size(100, 23);
+        textBoxTotalKcal.TabIndex = 5;
+        // 
+        // textBoxPretTotal
+        // 
+        textBoxPretTotal.Location = new Point(99, 579);
+        textBoxPretTotal.Name = "textBoxPretTotal";
+        textBoxPretTotal.Size = new Size(100, 23);
+        textBoxPretTotal.TabIndex = 6;
+        // 
+        // labelPretTotal
+        // 
+        labelPretTotal.AutoSize = true;
+        labelPretTotal.Location = new Point(8, 582);
+        labelPretTotal.Name = "labelPretTotal";
+        labelPretTotal.Size = new Size(55, 15);
+        labelPretTotal.TabIndex = 3;
+        labelPretTotal.Text = "Pret total";
         // 
         // dgvMeniuri
         // 
@@ -212,6 +276,13 @@ partial class FormOptiuni
         // 
         // tabPageGenMeniu
         // 
+        tabPageGenMeniu.Controls.Add(buttonGenreazaMeniuri);
+        tabPageGenMeniu.Controls.Add(textBoxBuget);
+        tabPageGenMeniu.Controls.Add(textBoxNecesarZilnicKcal);
+        tabPageGenMeniu.Controls.Add(labelBuget);
+        tabPageGenMeniu.Controls.Add(labelNecesarZilnicKcal);
+        tabPageGenMeniu.Controls.Add(labelMeniuri);
+        tabPageGenMeniu.Controls.Add(dataGridView1);
         tabPageGenMeniu.Location = new Point(4, 24);
         tabPageGenMeniu.Margin = new Padding(2);
         tabPageGenMeniu.Name = "tabPageGenMeniu";
@@ -219,6 +290,14 @@ partial class FormOptiuni
         tabPageGenMeniu.TabIndex = 2;
         tabPageGenMeniu.Text = "Generare Meniu";
         tabPageGenMeniu.UseVisualStyleBackColor = true;
+        // 
+        // dataGridView1
+        // 
+        dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+        dataGridView1.Location = new Point(3, 202);
+        dataGridView1.Name = "dataGridView1";
+        dataGridView1.Size = new Size(855, 406);
+        dataGridView1.TabIndex = 0;
         // 
         // tabPageGraficKcal
         // 
@@ -230,66 +309,63 @@ partial class FormOptiuni
         tabPageGraficKcal.Text = "Grafic Kcal";
         tabPageGraficKcal.UseVisualStyleBackColor = true;
         // 
-        // labelTotalKcal
+        // labelMeniuri
         // 
-        labelTotalKcal.AutoSize = true;
-        labelTotalKcal.Location = new Point(31, 591);
-        labelTotalKcal.Name = "labelTotalKcal";
-        labelTotalKcal.Size = new Size(58, 15);
-        labelTotalKcal.TabIndex = 2;
-        labelTotalKcal.Text = "Total Kcal";
+        labelMeniuri.AutoSize = true;
+        labelMeniuri.Font = new Font("Segoe UI", 20.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+        labelMeniuri.Location = new Point(3, 162);
+        labelMeniuri.Name = "labelMeniuri";
+        labelMeniuri.Size = new Size(359, 37);
+        labelMeniuri.TabIndex = 1;
+        labelMeniuri.Text = "Meniurile optime pentru dvs:";
         // 
-        // labelPretTotal
+        // labelNecesarZilnicKcal
         // 
-        labelPretTotal.AutoSize = true;
-        labelPretTotal.Location = new Point(34, 637);
-        labelPretTotal.Name = "labelPretTotal";
-        labelPretTotal.Size = new Size(55, 15);
-        labelPretTotal.TabIndex = 3;
-        labelPretTotal.Text = "Pret total";
+        labelNecesarZilnicKcal.AutoSize = true;
+        labelNecesarZilnicKcal.Location = new Point(20, 30);
+        labelNecesarZilnicKcal.Name = "labelNecesarZilnicKcal";
+        labelNecesarZilnicKcal.Size = new Size(106, 15);
+        labelNecesarZilnicKcal.TabIndex = 2;
+        labelNecesarZilnicKcal.Text = "Necesar zilnic kcal:";
         // 
-        // textBoxKcal
+        // labelBuget
         // 
-        textBoxKcal.Location = new Point(120, 544);
-        textBoxKcal.Name = "textBoxKcal";
-        textBoxKcal.Size = new Size(100, 23);
-        textBoxKcal.TabIndex = 4;
+        labelBuget.AutoSize = true;
+        labelBuget.Location = new Point(20, 78);
+        labelBuget.Name = "labelBuget";
+        labelBuget.Size = new Size(41, 15);
+        labelBuget.TabIndex = 3;
+        labelBuget.Text = "Buget:";
         // 
-        // textBoxTotalKcal
+        // textBoxNecesarZilnicKcal
         // 
-        textBoxTotalKcal.Location = new Point(120, 588);
-        textBoxTotalKcal.Name = "textBoxTotalKcal";
-        textBoxTotalKcal.Size = new Size(100, 23);
-        textBoxTotalKcal.TabIndex = 5;
+        textBoxNecesarZilnicKcal.Location = new Point(142, 22);
+        textBoxNecesarZilnicKcal.Name = "textBoxNecesarZilnicKcal";
+        textBoxNecesarZilnicKcal.Size = new Size(100, 23);
+        textBoxNecesarZilnicKcal.TabIndex = 4;
         // 
-        // textBoxPretTotal
+        // textBoxBuget
         // 
-        textBoxPretTotal.Location = new Point(120, 629);
-        textBoxPretTotal.Name = "textBoxPretTotal";
-        textBoxPretTotal.Size = new Size(100, 23);
-        textBoxPretTotal.TabIndex = 6;
+        textBoxBuget.Location = new Point(142, 75);
+        textBoxBuget.Name = "textBoxBuget";
+        textBoxBuget.Size = new Size(100, 23);
+        textBoxBuget.TabIndex = 5;
         // 
-        // buttonComanda
+        // buttonGenreazaMeniuri
         // 
-        buttonComanda.Location = new Point(293, 582);
-        buttonComanda.Name = "buttonComanda";
-        buttonComanda.Size = new Size(102, 29);
-        buttonComanda.TabIndex = 7;
-        buttonComanda.Text = "Comanda";
-        buttonComanda.UseVisualStyleBackColor = true;
-        buttonComanda.Click += buttonComanda_Click;
+        buttonGenreazaMeniuri.Location = new Point(244, 120);
+        buttonGenreazaMeniuri.Name = "buttonGenreazaMeniuri";
+        buttonGenreazaMeniuri.Size = new Size(75, 23);
+        buttonGenreazaMeniuri.TabIndex = 6;
+        buttonGenreazaMeniuri.Text = "Genereaza";
+        buttonGenreazaMeniuri.UseVisualStyleBackColor = true;
+        buttonGenreazaMeniuri.Click += buttonGenreazaMeniuri_Click;
         // 
         // FormOptiuni
         // 
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(882, 685);
-        Controls.Add(labelTotalKcal);
-        Controls.Add(buttonComanda);
-        Controls.Add(textBoxKcal);
-        Controls.Add(textBoxTotalKcal);
-        Controls.Add(textBoxPretTotal);
-        Controls.Add(labelPretTotal);
+        ClientSize = new Size(882, 670);
         Controls.Add(tabControlOptiuni);
         Margin = new Padding(2);
         Name = "FormOptiuni";
@@ -300,8 +376,10 @@ partial class FormOptiuni
         tabPageComanda.ResumeLayout(false);
         tabPageComanda.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)dgvMeniuri).EndInit();
+        tabPageGenMeniu.ResumeLayout(false);
+        tabPageGenMeniu.PerformLayout();
+        ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
         ResumeLayout(false);
-        PerformLayout();
     }
 
     #endregion
@@ -328,4 +406,11 @@ partial class FormOptiuni
     private TextBox textBoxPretTotal;
     private Button buttonComanda;
     private Label labelNecesarKcal;
+    private DataGridView dataGridView1;
+    private Button buttonGenreazaMeniuri;
+    private TextBox textBoxBuget;
+    private TextBox textBoxNecesarZilnicKcal;
+    private Label labelBuget;
+    private Label labelNecesarZilnicKcal;
+    private Label labelMeniuri;
 }
