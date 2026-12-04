@@ -14,5 +14,15 @@ namespace TurismulDurabil
         {
             InitializeComponent();
         }
+
+        private void buttonAdauga_Click(object sender, EventArgs e)
+        {
+            //adauga fisierul selectat in comboBoxFiserImagine in ListBox
+        }
+
+        private void buttonGenereazaPoster_Click(object sender, EventArgs e)
+        {
+            //genereaza poster cu imaginile din ListBox
+        }
     }
 }

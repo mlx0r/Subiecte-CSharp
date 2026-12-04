@@ -143,6 +143,7 @@
             // 
             // dataGridViewPerioadeViz
             // 
+            dataGridViewPerioadeViz.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewPerioadeViz.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewPerioadeViz.Location = new Point(5, 5);
             dataGridViewPerioadeViz.Name = "dataGridViewPerioadeViz";

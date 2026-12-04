@@ -36,6 +36,35 @@ public partial class FormVizualizareExcursie : Form
     {
         //afisare doar localitate + datastart + datastop + tipul excursiei(frecventa)
         //derivarea datei calendaristice din numarul zilei anuale
+
+        var listaExcursiiView = ExcursiiInPerioadeDeVizitare();
+        dataGridViewPerioadeViz.DataSource = listaExcursiiView;
+        dataGridViewPerioadeViz.Columns["Zi"].Visible = false;
+    }
+
+    private List<Excursie> ExcursiiInPerioadeDeVizitare()
+    {
+        var listaExcursii = obtineExcursiiDinDB();
+        var an = dateTimePickerDataStart.Value.Year;
+        var luna = dateTimePickerDataStart.Value.Month;
+        for(int i = 0; i < listaExcursii.Count; i++)
+        {
+            if (listaExcursii[i].Tip == "lunar")
+            {
+                listaExcursii[i].DataStart = ($"{listaExcursii[i].Zi} {luna} {an}");
+                listaExcursii[i].DataFinal = listaExcursii[i].DataStart;
+                continue;
+            }
+            if (listaExcursii[i].Tip == "anual")
+            {
+                var zi = listaExcursii[i].Zi;
+                var dataAnuala = new DateOnly(an, 1, 1).AddDays((int) zi - 1);
+                var result = dataAnuala.ToString("dd.MM.yyyy");
+                listaExcursii[i].DataStart = $"{result}";
+                listaExcursii[i].DataFinal = listaExcursii[i].DataStart;
+            }
+        }
+        return listaExcursii;
     }
 
     private void inserareExcursiiInDGV()
@@ -66,10 +95,10 @@ public partial class FormVizualizareExcursie : Form
         {
             var loc = new Excursie()
             {
-                DataStart = rand["DataStart"].ToString(),
-                DataFinal = rand["DataStop"].ToString(),
+                DataStart = rand["DataStart"] == DBNull.Value ? "" : Convert.ToDateTime(rand["DataStart"]).ToString("dd.MM.yyyy"),
+                DataFinal = rand["DataSTop"] == DBNull.Value ? "" : Convert.ToDateTime(rand["DataStop"]).ToString("dd.MM.yyyy"),
                 Tip = rand["Frecventa"].ToString(),
-                Zi = rand["Ziua"] == DBNull.Value ? 0 : (int)rand["Ziua"]
+                Zi = rand["Ziua"] == DBNull.Value ? null : (int)rand["Ziua"]
             };
             loc.Denumire = loc.obtineNumeDinDB((int)rand["IDLocalitate"]);
             listaExcursii.Add(loc);

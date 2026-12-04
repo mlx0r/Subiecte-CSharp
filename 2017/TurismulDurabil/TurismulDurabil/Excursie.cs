@@ -8,9 +8,9 @@ namespace TurismulDurabil;
 internal class Excursie
 {
     public string Denumire { get; set; }
-    public string Tip { get; set; }
     public string DataStart { get; set; }
     public string DataFinal { get; set; }
+    public string Tip { get; set; }
     public int? Zi { get; set; }
     public int obtineIdDinDB()
     {

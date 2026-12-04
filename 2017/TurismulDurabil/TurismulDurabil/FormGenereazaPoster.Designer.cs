@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            comboBox1 = new ComboBox();
-            comboBox2 = new ComboBox();
+            comboBoxLocalitate = new ComboBox();
+            comboBoxFisierImagine = new ComboBox();
             labelLocalitate = new Label();
             labelFisierImagine = new Label();
             buttonGenereazaPoster = new Button();
@@ -42,21 +42,21 @@
             ((System.ComponentModel.ISupportInitialize)pictureBoxLocalitate).BeginInit();
             SuspendLayout();
             // 
-            // comboBox1
+            // comboBoxLocalitate
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(41, 99);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(250, 23);
-            comboBox1.TabIndex = 0;
+            comboBoxLocalitate.FormattingEnabled = true;
+            comboBoxLocalitate.Location = new Point(41, 99);
+            comboBoxLocalitate.Name = "comboBoxLocalitate";
+            comboBoxLocalitate.Size = new Size(250, 23);
+            comboBoxLocalitate.TabIndex = 0;
             // 
-            // comboBox2
+            // comboBoxFisierImagine
             // 
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(41, 244);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(250, 23);
-            comboBox2.TabIndex = 1;
+            comboBoxFisierImagine.FormattingEnabled = true;
+            comboBoxFisierImagine.Location = new Point(41, 244);
+            comboBoxFisierImagine.Name = "comboBoxFisierImagine";
+            comboBoxFisierImagine.Size = new Size(250, 23);
+            comboBoxFisierImagine.TabIndex = 1;
             // 
             // labelLocalitate
             // 
@@ -84,6 +84,7 @@
             buttonGenereazaPoster.TabIndex = 4;
             buttonGenereazaPoster.Text = "Genereaza Poster";
             buttonGenereazaPoster.UseVisualStyleBackColor = true;
+            buttonGenereazaPoster.Click += buttonGenereazaPoster_Click;
             // 
             // pictureBoxLocalitate
             // 
@@ -109,6 +110,7 @@
             buttonAdauga.TabIndex = 7;
             buttonAdauga.Text = "Adauga";
             buttonAdauga.UseVisualStyleBackColor = true;
+            buttonAdauga.Click += buttonAdauga_Click;
             // 
             // labelTitlu
             // 
@@ -149,8 +151,8 @@
             Controls.Add(buttonGenereazaPoster);
             Controls.Add(labelFisierImagine);
             Controls.Add(labelLocalitate);
-            Controls.Add(comboBox2);
-            Controls.Add(comboBox1);
+            Controls.Add(comboBoxFisierImagine);
+            Controls.Add(comboBoxLocalitate);
             Name = "FormGenereazaPoster";
             Text = "GenereazaPoster";
             ((System.ComponentModel.ISupportInitialize)pictureBoxLocalitate).EndInit();
@@ -160,8 +162,8 @@
 
         #endregion
 
-        private ComboBox comboBox1;
-        private ComboBox comboBox2;
+        private ComboBox comboBoxLocalitate;
+        private ComboBox comboBoxFisierImagine;
         private Label labelLocalitate;
         private Label labelFisierImagine;
         private Button buttonGenereazaPoster;
