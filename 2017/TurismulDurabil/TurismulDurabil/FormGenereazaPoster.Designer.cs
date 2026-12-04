@@ -33,13 +33,13 @@
             labelLocalitate = new Label();
             labelFisierImagine = new Label();
             buttonGenereazaPoster = new Button();
-            pictureBox1 = new PictureBox();
-            listBox1 = new ListBox();
+            pictureBoxLocalitate = new PictureBox();
+            listBoxFisiereImagini = new ListBox();
             buttonAdauga = new Button();
             labelTitlu = new Label();
-            textBox1 = new TextBox();
+            textBoxNumeFisier = new TextBox();
             labelListaImagini = new Label();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLocalitate).BeginInit();
             SuspendLayout();
             // 
             // comboBox1
@@ -85,21 +85,21 @@
             buttonGenereazaPoster.Text = "Genereaza Poster";
             buttonGenereazaPoster.UseVisualStyleBackColor = true;
             // 
-            // pictureBox1
+            // pictureBoxLocalitate
             // 
-            pictureBox1.Location = new Point(466, 70);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(610, 342);
-            pictureBox1.TabIndex = 5;
-            pictureBox1.TabStop = false;
+            pictureBoxLocalitate.Location = new Point(466, 70);
+            pictureBoxLocalitate.Name = "pictureBoxLocalitate";
+            pictureBoxLocalitate.Size = new Size(610, 342);
+            pictureBoxLocalitate.TabIndex = 5;
+            pictureBoxLocalitate.TabStop = false;
             // 
-            // listBox1
+            // listBoxFisiereImagini
             // 
-            listBox1.FormattingEnabled = true;
-            listBox1.Location = new Point(41, 318);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(250, 139);
-            listBox1.TabIndex = 6;
+            listBoxFisiereImagini.FormattingEnabled = true;
+            listBoxFisiereImagini.Location = new Point(41, 318);
+            listBoxFisiereImagini.Name = "listBoxFisiereImagini";
+            listBoxFisiereImagini.Size = new Size(250, 139);
+            listBoxFisiereImagini.TabIndex = 6;
             // 
             // buttonAdauga
             // 
@@ -119,12 +119,12 @@
             labelTitlu.TabIndex = 8;
             labelTitlu.Text = "Titlu";
             // 
-            // textBox1
+            // textBoxNumeFisier
             // 
-            textBox1.Location = new Point(78, 505);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(440, 23);
-            textBox1.TabIndex = 9;
+            textBoxNumeFisier.Location = new Point(78, 505);
+            textBoxNumeFisier.Name = "textBoxNumeFisier";
+            textBoxNumeFisier.Size = new Size(440, 23);
+            textBoxNumeFisier.TabIndex = 9;
             // 
             // labelListaImagini
             // 
@@ -141,11 +141,11 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1129, 557);
             Controls.Add(labelListaImagini);
-            Controls.Add(textBox1);
+            Controls.Add(textBoxNumeFisier);
             Controls.Add(labelTitlu);
             Controls.Add(buttonAdauga);
-            Controls.Add(listBox1);
-            Controls.Add(pictureBox1);
+            Controls.Add(listBoxFisiereImagini);
+            Controls.Add(pictureBoxLocalitate);
             Controls.Add(buttonGenereazaPoster);
             Controls.Add(labelFisierImagine);
             Controls.Add(labelLocalitate);
@@ -153,7 +153,7 @@
             Controls.Add(comboBox1);
             Name = "FormGenereazaPoster";
             Text = "GenereazaPoster";
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBoxLocalitate).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -165,11 +165,11 @@
         private Label labelLocalitate;
         private Label labelFisierImagine;
         private Button buttonGenereazaPoster;
-        private PictureBox pictureBox1;
-        private ListBox listBox1;
+        private PictureBox pictureBoxLocalitate;
+        private ListBox listBoxFisiereImagini;
         private Button buttonAdauga;
         private Label labelTitlu;
-        private TextBox textBox1;
+        private TextBox textBoxNumeFisier;
         private Label labelListaImagini;
     }
 }
