@@ -8,7 +8,7 @@ public partial class FormTurism : System.Windows.Forms.Form
     {
         InitializeComponent();
     }
-
+    //TODO: managing to insert image file paths into DB
     private void buttonInitializare_Click(object sender, EventArgs e)
     {
         FolderBrowserDialog dialog = new();
@@ -49,7 +49,7 @@ public partial class FormTurism : System.Windows.Forms.Form
         {
             string fisierFaraExtensie = Path.GetFileNameWithoutExtension(fisier);
             string numeOras = fisierFaraExtensie.TrimEnd(cifre);
-            var loc = new Localitate
+            var loc = new Excursie
             {
                 Denumire = numeOras
             };
@@ -60,7 +60,52 @@ public partial class FormTurism : System.Windows.Forms.Form
         }
     }
 
-    private void incarcaFisierTxtInDB(List<Localitate> listaLocalitati)
+    private void incarcaFisierTxtInDB(List<Excursie> listaExcursii)
+    {
+        incarcaInLocalitati(listaExcursii);
+        incarcaInPlanificari(listaExcursii);
+    }
+
+    private void incarcaInPlanificari(List<Excursie> listaExcursii)
+    {
+        var connStr = Utils.ConnStr();
+        var conn = new SqlConnection()
+        {
+            ConnectionString = connStr
+        };
+        conn.Open();
+        var cmd = new SqlCommand()
+        {
+            Connection = conn
+        };
+        if(listaExcursii.Count > 0)
+        {
+            return;
+        }
+        foreach (var excursie in listaExcursii)
+        {
+            if (excursie.Tip == "ocazional")
+            {
+                var dataStart = DateOnly.ParseExact(excursie.DataStart, "dd.MM.yyyy", CultureInfo.InvariantCulture);
+                var dataStop = DateOnly.ParseExact(excursie.DataFinal, "dd.MM.yyyy", CultureInfo.InvariantCulture);
+                cmd.CommandText = "INSERT INTO Planificari (IDLocalitate, Frecventa, DataStart, DataStop) VALUES (@IDLocalitate, @Frecv, @DataStart, @DataStop)";
+                cmd.Parameters.Clear();
+                cmd.Parameters.AddWithValue("@IDLocalitate", excursie.obtineIdDinDB());
+                cmd.Parameters.AddWithValue("@Frecv", excursie.Tip);
+                cmd.Parameters.AddWithValue("@DataStart", dataStart);
+                cmd.Parameters.AddWithValue("@DataStop", dataStop);
+                cmd.ExecuteNonQuery();
+                continue;
+            }
+            cmd.CommandText = "INSERT INTO Planificari (IDLocalitate, Frecventa, Ziua) VALUES (@IDLocalitate, @Frecv, @Ziua)";
+            cmd.Parameters.Clear();
+            cmd.Parameters.AddWithValue("@IDLocalitate", excursie.obtineIdDinDB());
+            cmd.Parameters.AddWithValue("@Frecv", excursie.Tip);
+            cmd.Parameters.AddWithValue("@Ziua", excursie.Zi);
+            cmd.ExecuteNonQuery();
+        }
+    }
+    private void incarcaInLocalitati(List<Excursie> listaExcursii)
     {
         var connStr = Utils.ConnStr();
         var conn = new SqlConnection()
@@ -73,46 +118,27 @@ public partial class FormTurism : System.Windows.Forms.Form
             Connection = conn,
             CommandText = "INSERT INTO Localitati (Nume) VALUES (@Nume)"
         };
-        for (int i = 0; i < listaLocalitati.Count; i++)
+        if(listaExcursii.Count > 0)
         {
-            cmd.Parameters.Clear();
-            cmd.Parameters.AddWithValue("@Nume", listaLocalitati[i].Denumire);
-            cmd.ExecuteNonQuery();
+            return;
         }
-
-        foreach (var localitate in listaLocalitati)
+        for (int i = 0; i < listaExcursii.Count; i++)
         {
-            if (localitate.Tip == "ocazional")
-            {
-                var dataStart = DateTime.ParseExact(localitate.DataStart, "dd.MM.yyyy", CultureInfo.InvariantCulture);
-                var dataStop = DateTime.ParseExact(localitate.DataFinal, "dd.MM.yyyy", CultureInfo.InvariantCulture);
-                cmd.CommandText = "INSERT INTO Planificari (IDLocalitate, Frecventa, DataStart, DataStop) VALUES (@IDLocalitate, @Frecv, @DataStart, @DataStop)";
-                cmd.Parameters.Clear();
-                cmd.Parameters.AddWithValue("@IDLocalitate", localitate.obtineIdDinDB());
-                cmd.Parameters.AddWithValue("@Frecv", localitate.Tip);
-                cmd.Parameters.AddWithValue("@DataStart", dataStart);
-                cmd.Parameters.AddWithValue("@DataStop", dataStop);
-                cmd.ExecuteNonQuery();
-                continue;
-            }
-            cmd.CommandText = "INSERT INTO Planificari (IDLocalitate, Frecventa, Ziua) VALUES (@IDLocalitate, @Frecv, @Ziua)";
             cmd.Parameters.Clear();
-            cmd.Parameters.AddWithValue("@IDLocalitate", localitate.obtineIdDinDB());
-            cmd.Parameters.AddWithValue("@Frecv", localitate.Tip);
-            cmd.Parameters.AddWithValue("@Ziua", localitate.Zi);
+            cmd.Parameters.AddWithValue("@Nume", listaExcursii[i].Denumire);
             cmd.ExecuteNonQuery();
         }
     }
 
-    private List<Localitate> citesteDateDinFisier(string pathFinal)
+    private List<Excursie> citesteDateDinFisier(string pathFinal)
     {
         var textFisier = File.ReadAllLines(pathFinal);
-        List<Localitate> listaLocalitati = new();
+        List<Excursie> listaLocalitati = new();
 
         foreach (var rand in textFisier)
         {
             var tokens = rand.Split('*');
-            var localitate = new Localitate()
+            var localitate = new Excursie()
             {
                 Denumire = tokens[0].Trim(),
                 Tip = tokens[1].Trim()
@@ -136,14 +162,14 @@ public partial class FormTurism : System.Windows.Forms.Form
     private void buttonGenPoster_Click(object sender, EventArgs e)
     {
         var form = new FormGenereazaPoster();
-        this.Close();
+        this.Hide();
         form.Show();
     }
 
     private void buttonVizExcursie_Click(object sender, EventArgs e)
     {
         var form = new FormVizualizareExcursie();
-        this.Close();
+        this.Hide();
         form.Show();
     }
 }
