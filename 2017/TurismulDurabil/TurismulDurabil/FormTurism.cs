@@ -45,7 +45,7 @@ public partial class FormTurism : System.Windows.Forms.Form
             Connection = conn,
             CommandText = "INSERT INTO Imagini (IDLocalitate, CaleFisier) VALUES (@IdLocalitate, @CaleFisier)"
         };
-        foreach(var fisier in listaFisiere)
+        foreach (var fisier in listaFisiere)
         {
             string fisierFaraExtensie = Path.GetFileNameWithoutExtension(fisier);
             string numeOras = fisierFaraExtensie.TrimEnd(cifre);
@@ -131,5 +131,19 @@ public partial class FormTurism : System.Windows.Forms.Form
             listaLocalitati.Add(localitate);
         }
         return listaLocalitati;
+    }
+
+    private void buttonGenPoster_Click(object sender, EventArgs e)
+    {
+        var form = new FormGenereazaPoster();
+        this.Close();
+        form.Show();
+    }
+
+    private void buttonVizExcursie_Click(object sender, EventArgs e)
+    {
+        var form = new FormVizualizareExcursie();
+        this.Close();
+        form.Show();
     }
 }
