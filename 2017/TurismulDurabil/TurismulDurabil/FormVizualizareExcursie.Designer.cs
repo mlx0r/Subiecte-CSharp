@@ -33,27 +33,27 @@
             dateTimePickerDataStart = new DateTimePicker();
             dateTimePickerDataFinal = new DateTimePicker();
             buttonGenExcursie = new Button();
-            tabControl1 = new TabControl();
+            tabControlExcursie = new TabControl();
             tabPagePlanificari = new TabPage();
-            tabPagePerioadeViz = new TabPage();
-            tabPageVizItinerariu = new TabPage();
-            tabPageVizImagini = new TabPage();
             dataGridViewPlanificari = new DataGridView();
+            tabPagePerioadeViz = new TabPage();
             dataGridViewPerioadeViz = new DataGridView();
+            tabPageVizItinerariu = new TabPage();
             dataGridViewVizItinerariu = new DataGridView();
-            pictureBoxVizImagini = new PictureBox();
-            labelOras = new Label();
-            labelData = new Label();
-            progressBarVizImagini = new ProgressBar();
+            tabPageVizImagini = new TabPage();
             buttonVizualizareImagini = new Button();
-            tabControl1.SuspendLayout();
+            progressBarVizImagini = new ProgressBar();
+            labelData = new Label();
+            labelOras = new Label();
+            pictureBoxVizImagini = new PictureBox();
+            tabControlExcursie.SuspendLayout();
             tabPagePlanificari.SuspendLayout();
-            tabPagePerioadeViz.SuspendLayout();
-            tabPageVizItinerariu.SuspendLayout();
-            tabPageVizImagini.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPlanificari).BeginInit();
+            tabPagePerioadeViz.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPerioadeViz).BeginInit();
+            tabPageVizItinerariu.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewVizItinerariu).BeginInit();
+            tabPageVizImagini.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxVizImagini).BeginInit();
             SuspendLayout();
             // 
@@ -98,17 +98,18 @@
             buttonGenExcursie.Text = "Genereaza excursie";
             buttonGenExcursie.UseVisualStyleBackColor = true;
             // 
-            // tabControl1
+            // tabControlExcursie
             // 
-            tabControl1.Controls.Add(tabPagePlanificari);
-            tabControl1.Controls.Add(tabPagePerioadeViz);
-            tabControl1.Controls.Add(tabPageVizItinerariu);
-            tabControl1.Controls.Add(tabPageVizImagini);
-            tabControl1.Location = new Point(12, 96);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(556, 342);
-            tabControl1.TabIndex = 5;
+            tabControlExcursie.Controls.Add(tabPagePlanificari);
+            tabControlExcursie.Controls.Add(tabPagePerioadeViz);
+            tabControlExcursie.Controls.Add(tabPageVizItinerariu);
+            tabControlExcursie.Controls.Add(tabPageVizImagini);
+            tabControlExcursie.Location = new Point(12, 96);
+            tabControlExcursie.Name = "tabControlExcursie";
+            tabControlExcursie.SelectedIndex = 0;
+            tabControlExcursie.Size = new Size(556, 342);
+            tabControlExcursie.TabIndex = 5;
+            tabControlExcursie.SelectedIndexChanged += tabControlExcursie_SelectedIndexChanged;
             // 
             // tabPagePlanificari
             // 
@@ -121,6 +122,14 @@
             tabPagePlanificari.Text = "Planificari";
             tabPagePlanificari.UseVisualStyleBackColor = true;
             // 
+            // dataGridViewPlanificari
+            // 
+            dataGridViewPlanificari.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewPlanificari.Location = new Point(6, 6);
+            dataGridViewPlanificari.Name = "dataGridViewPlanificari";
+            dataGridViewPlanificari.Size = new Size(536, 305);
+            dataGridViewPlanificari.TabIndex = 0;
+            // 
             // tabPagePerioadeViz
             // 
             tabPagePerioadeViz.Controls.Add(dataGridViewPerioadeViz);
@@ -132,6 +141,14 @@
             tabPagePerioadeViz.Text = "Perioade de vizitare";
             tabPagePerioadeViz.UseVisualStyleBackColor = true;
             // 
+            // dataGridViewPerioadeViz
+            // 
+            dataGridViewPerioadeViz.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewPerioadeViz.Location = new Point(5, 5);
+            dataGridViewPerioadeViz.Name = "dataGridViewPerioadeViz";
+            dataGridViewPerioadeViz.Size = new Size(537, 305);
+            dataGridViewPerioadeViz.TabIndex = 1;
+            // 
             // tabPageVizItinerariu
             // 
             tabPageVizItinerariu.Controls.Add(dataGridViewVizItinerariu);
@@ -141,6 +158,14 @@
             tabPageVizItinerariu.TabIndex = 2;
             tabPageVizItinerariu.Text = "Vizualizare itinerariu";
             tabPageVizItinerariu.UseVisualStyleBackColor = true;
+            // 
+            // dataGridViewVizItinerariu
+            // 
+            dataGridViewVizItinerariu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewVizItinerariu.Location = new Point(5, 5);
+            dataGridViewVizItinerariu.Name = "dataGridViewVizItinerariu";
+            dataGridViewVizItinerariu.Size = new Size(540, 305);
+            dataGridViewVizItinerariu.TabIndex = 1;
             // 
             // tabPageVizImagini
             // 
@@ -156,46 +181,21 @@
             tabPageVizImagini.Text = "Vizualizare imagini";
             tabPageVizImagini.UseVisualStyleBackColor = true;
             // 
-            // dataGridViewPlanificari
+            // buttonVizualizareImagini
             // 
-            dataGridViewPlanificari.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewPlanificari.Location = new Point(6, 6);
-            dataGridViewPlanificari.Name = "dataGridViewPlanificari";
-            dataGridViewPlanificari.Size = new Size(536, 305);
-            dataGridViewPlanificari.TabIndex = 0;
+            buttonVizualizareImagini.Location = new Point(391, 120);
+            buttonVizualizareImagini.Name = "buttonVizualizareImagini";
+            buttonVizualizareImagini.Size = new Size(127, 54);
+            buttonVizualizareImagini.TabIndex = 4;
+            buttonVizualizareImagini.Text = "Start";
+            buttonVizualizareImagini.UseVisualStyleBackColor = true;
             // 
-            // dataGridViewPerioadeViz
+            // progressBarVizImagini
             // 
-            dataGridViewPerioadeViz.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewPerioadeViz.Location = new Point(5, 5);
-            dataGridViewPerioadeViz.Name = "dataGridViewPerioadeViz";
-            dataGridViewPerioadeViz.Size = new Size(537, 305);
-            dataGridViewPerioadeViz.TabIndex = 1;
-            // 
-            // dataGridViewVizItinerariu
-            // 
-            dataGridViewVizItinerariu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewVizItinerariu.Location = new Point(5, 5);
-            dataGridViewVizItinerariu.Name = "dataGridViewVizItinerariu";
-            dataGridViewVizItinerariu.Size = new Size(540, 305);
-            dataGridViewVizItinerariu.TabIndex = 1;
-            // 
-            // pictureBoxVizImagini
-            // 
-            pictureBoxVizImagini.Location = new Point(3, 40);
-            pictureBoxVizImagini.Name = "pictureBoxVizImagini";
-            pictureBoxVizImagini.Size = new Size(344, 271);
-            pictureBoxVizImagini.TabIndex = 0;
-            pictureBoxVizImagini.TabStop = false;
-            // 
-            // labelOras
-            // 
-            labelOras.AutoSize = true;
-            labelOras.Location = new Point(3, 12);
-            labelOras.Name = "labelOras";
-            labelOras.Size = new Size(22, 15);
-            labelOras.TabIndex = 1;
-            labelOras.Text = "???";
+            progressBarVizImagini.Location = new Point(374, 40);
+            progressBarVizImagini.Name = "progressBarVizImagini";
+            progressBarVizImagini.Size = new Size(162, 37);
+            progressBarVizImagini.TabIndex = 3;
             // 
             // labelData
             // 
@@ -206,28 +206,29 @@
             labelData.TabIndex = 2;
             labelData.Text = "xx.xx.xxxx";
             // 
-            // progressBarVizImagini
+            // labelOras
             // 
-            progressBarVizImagini.Location = new Point(374, 40);
-            progressBarVizImagini.Name = "progressBarVizImagini";
-            progressBarVizImagini.Size = new Size(162, 37);
-            progressBarVizImagini.TabIndex = 3;
+            labelOras.AutoSize = true;
+            labelOras.Location = new Point(3, 12);
+            labelOras.Name = "labelOras";
+            labelOras.Size = new Size(22, 15);
+            labelOras.TabIndex = 1;
+            labelOras.Text = "???";
             // 
-            // buttonVizualizareImagini
+            // pictureBoxVizImagini
             // 
-            buttonVizualizareImagini.Location = new Point(391, 120);
-            buttonVizualizareImagini.Name = "buttonVizualizareImagini";
-            buttonVizualizareImagini.Size = new Size(127, 54);
-            buttonVizualizareImagini.TabIndex = 4;
-            buttonVizualizareImagini.Text = "Start";
-            buttonVizualizareImagini.UseVisualStyleBackColor = true;
+            pictureBoxVizImagini.Location = new Point(3, 40);
+            pictureBoxVizImagini.Name = "pictureBoxVizImagini";
+            pictureBoxVizImagini.Size = new Size(344, 271);
+            pictureBoxVizImagini.TabIndex = 0;
+            pictureBoxVizImagini.TabStop = false;
             // 
             // FormVizualizareExcursie
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
-            Controls.Add(tabControl1);
+            Controls.Add(tabControlExcursie);
             Controls.Add(buttonGenExcursie);
             Controls.Add(dateTimePickerDataFinal);
             Controls.Add(dateTimePickerDataStart);
@@ -235,15 +236,15 @@
             Controls.Add(labelStartExcursie);
             Name = "FormVizualizareExcursie";
             Text = "VizualizareExcursie";
-            tabControl1.ResumeLayout(false);
+            tabControlExcursie.ResumeLayout(false);
             tabPagePlanificari.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridViewPlanificari).EndInit();
             tabPagePerioadeViz.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridViewPerioadeViz).EndInit();
             tabPageVizItinerariu.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridViewVizItinerariu).EndInit();
             tabPageVizImagini.ResumeLayout(false);
             tabPageVizImagini.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewPlanificari).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewPerioadeViz).EndInit();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewVizItinerariu).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBoxVizImagini).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -256,7 +257,7 @@
         private DateTimePicker dateTimePickerDataStart;
         private DateTimePicker dateTimePickerDataFinal;
         private Button buttonGenExcursie;
-        private TabControl tabControl1;
+        private TabControl tabControlExcursie;
         private TabPage tabPagePlanificari;
         private DataGridView dataGridViewPlanificari;
         private TabPage tabPagePerioadeViz;
