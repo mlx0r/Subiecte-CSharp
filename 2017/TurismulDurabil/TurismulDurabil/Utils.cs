@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace TurismulDurabil;
+﻿namespace TurismulDurabil;
 
 internal class Utils
 {
     public static string GetBasePath()
     {
         var currDir = Directory.GetCurrentDirectory();
-        var basePath = Directory.GetParent(currDir).Parent.Parent.FullName;
+        var basePath = Directory.GetParent(currDir)!.Parent!.Parent!.FullName;
         return basePath;
     }
 
