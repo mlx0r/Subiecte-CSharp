@@ -97,6 +97,7 @@
             buttonGenExcursie.TabIndex = 4;
             buttonGenExcursie.Text = "Genereaza excursie";
             buttonGenExcursie.UseVisualStyleBackColor = true;
+            buttonGenExcursie.Click += buttonGenExcursie_Click;
             // 
             // tabControlExcursie
             // 
